@@ -1,27 +1,6 @@
 # Technical considerations
 
-In order to perform efficient topographic analyses, we will use the LSDTopoTools software. Its use will require a small learning curve, but you will quickly see its benefits. If not, try to perform the same analysis over such large areas manually in ArcGIS or QGIS, as efficiently as in command line via the terminal using the LSDTopoTools software... 
-
-## LSDTopotools
-
-The LSDTopoTools software was developed by members of the Land Surface Dynamics (LSD) research group at the University of Edinburgh ([landing page](https://lsdtopotools.github.io/)).
-
-The software aims to operate:
-
-- As a framework for implementing the latest developments in topographic analysis.
-- As a framework for developing new topographic analysis techniques.
-- As a framework for numerical modelling of landscapes.
-- To improve the speed and performance of topographic analysis versus other tools (e.g., commercial GIS software).
-- To enable **reproducible** topographic analysis in the research context.
-
-This software is constantly used for research and is regularly updated with new routines. Some popular techniques already implemented include:
-
-- [Basic topographic analysis](https://github.com/LSDtopotools/LSDTopoTools_AnalysisDriver)
-- [Channel network extraction from LiDAR data](https://github.com/LSDtopotools/LSDTopoTools_ChannelExtraction)
-- [Chi analysis](https://github.com/LSDtopotools/LSDTopoTools_ChiMudd2014)
-- [Calculation of erosion rates from cosmogenic nuclides](https://github.com/LSDtopotools/LSDTopoTools_CRNBasinwide)
-- [Hilltop flow routing, and hillslope relief metrics](https://github.com/LSDtopotools/LSDTT_Hillslope_Analysis)
-- [Topographic extraction of floodplains and terraces](https://github.com/LSDtopotools/LSDTopoTools_FloodplainTerraceExtraction)
+In order to perform efficient topographic analyses, we will use the LSDTopoTools software. Its use will require a small learning curve, but you will quickly see its benefits. If not, try to perform the same analysis over such large areas manually in ArcGIS or QGIS, as efficiently as in command line via the terminal using the LSDTopoTools software on a **server**... 
 
 ## Server and SSH
 
@@ -58,9 +37,7 @@ If you are kind of a geek person, you will directly see that this software offer
 
 ### On Mac / Linux
 
-To install Termius on your Mac, download Termius for [Mac](https://termius.com/mac-os) and install it as a usual software (not a Mac user so can't help you more).
-
-To install Termius on Linux, the easiest way is to install it from Snap via the terminal ([Instructions](https://snapcraft.io/install/termius-app/ubuntu)), or to download the `.deb` [here](https://termius.com/linux) and run it.
+To install Terminus on Mac or Linux, visit the download [page](https://github.com/Eugeny/terminus/releases/tag/v1.0.120) and download the file which suits your distribution. Install it as any other program under your OS
 
 ## Connection to the Pelican server
 
@@ -107,105 +84,90 @@ To connect to Pelican via SSH, follow these steps:
 
 ![pelican-password](imgs/pelican-password.png)
 
-9. You are now connected to the Pelican server. You can then interact with the server by typing your first command, e.g. `pwd`.
+9. If your terminal display a lot of "strange" information, i.e. the server specifications, but also a **pelican drawing**, it means that you are now connected to the Pelican server. You can then interact with the server by typing your first command, e.g. `pwd`.
 
 The MobaXterm window has two panels. The left (white) panel has several tabs in the vertical axis. The *SFTP* tab is the file browser on the server. It allows you to create files and folders on the server, as well as upload and download files from and to the server. The *Sessions* tab contains the different saved sessions. The right (black) panel is the terminal, which allows you to can interact with the server using command lines. 
 
-![mobaxterm-env](imgs/mobaxterm-session.png)*
+![mobaxterm-env](imgs/mobaxterm-session.png)
 
 ### On Mac / Linux
 
-1. Open Termius.
+1. Open Terminus and select "Settings".
 
-![termius-windows](imgs/termius-window.png)
+![terminus-windows](imgs/terminus-window.png)
 
-1. 
+2. On the left panel, select "SSH" and then "Add connection".
+3. Create a connection to the gateway using the following parameters:
 
+| Setting        | Value                 |
+| -------------- | --------------------- |
+| Name           | gateway               |
+| Group          | cism                  |
+| Host           | gwcism.cism.ucl.ac.be |
+| Port           | 22 (already there)    |
+| Username       | *MY_LOGIN* (CISM)     |
+| Authentication | Password              |
 
+![terminus-gateway](imgs/terminus-setup.png)
 
+4. Click "Save".
+5. Create a second connection to the Pelican server using the following parameters:
 
+| Setting        | Value                  |
+| -------------- | ---------------------- |
+| Name           | pelican                |
+| Group          | cism                   |
+| Host           | pelican.cism.ucl.ac.be |
+| Port           | 22 (already there)     |
+| Username       | *MY_LOGIN* (CISM)      |
+| Authentication | Password               |
 
+6. In the "Advanced" tab, define the following parameters:
 
-## Install LSDTopotools and packages
+| Setting          | Value               |
+| ---------------- | ------------------- |
+| Jump host        | gateway             |
+| Agent forwarding | Activate the slider |
 
-In the terminal window, copy and paste and run the following lines, one at a time. Skip the ones beginning with hashtags, i.e. comments.
+![terminus-jump-host](imgs/terminu-jump-host.png)
 
-```bash
-# Load Python module
-module load Python/2.7.14-foss-2017b
-# install typical config of LSDTopotools, by downloading setup file and running it. 
-wget https://raw.githubusercontent.com/LSDtopotools/LSDAutomation/master/LSDTopoToolsSetup.py
-python LSDTopoToolsSetup.py -id 1
-# Install additional package. -CE stands for Channel Extraction
-python LSDTopoToolsSetup.py -id 1 -CE 1
-```
+7. Click "Save".
 
- The two last commands will take a bit of time to be executed... Begin to explore the DEM of your study area...
+Now, the SSH connection (via the gateway) is set up and you can connect to the Pelican server. To do that: 
 
-A new folder `LSDTopoTools` is created on your server space disk. It contains the source code of the software, i.e. `Git_projects` and topographic data, i.e. `Topographic_projects`. You can browse the file structure using the left pane of MobaXterm.
+1. Click on the "world" icon on the right side of the menu bar. 
+2. Select the "**cism / pelican**" connexion. **Not** the gateway. 
+3. Enter your CISM password two times, i.e. once for the gateway and once for the server itself.
 
+![terminus-connection](imgs/terminus-open-connection.png)
 
+## Nextcloud
 
-## Guidelines to use LSDTopoTools
+[Nextcloud](https://nextcloud.com/) is an open-source file hosting service (similar to Dropbox, OneDrive,...) and is available on the Pelican server with your CISM login and password, here: https://nextcloud.cism.ucl.ac.be. You can install a desktop client via the website of Nextcloud.
 
-### File structure
+During the practical sessions, Nextcloud can be used as a way to transfer files from your PC to the server and vice-versa. It will be used by Mac and Linux users. For those on Windows who are using MobaXterm, it is not a necessary step, as MobaXterm provides an integrated SFTP interface. 
 
-**/LSDTopoTools/Git_projects/**
+To connect an external storage, i.e. your home folder on the Pelican server, follow these steps: 
 
-| Subfolder                      | Use                         |
-| ------------------------------ | --------------------------- |
-| LSDTopoTools_AnalysisDrive     | Basic morphometric data     |
-| LSDTopoTools_ChannelExtraction | Advanced channel extraction |
-| LSDTopoTools_ChiMudd2014       | Chi analysis (slope/Area)   |
+1. Go to the settings of Nextcloud via the web interface, i.e. click on the icon on the upper-right corner of the screen (with the first letter of your firstname) and choose "Settings".
 
-**/LSDTopoTools/Topographic_projects**/
+![nextcloud-interface](imgs/nextcloud-interface.png)
 
-| Subfolder           | Use                                               |
-| ------------------- | ------------------------------------------------- |
-| inputs              | To be created. Contains DTM and parameters files. |
-| outputs             | To be created. Contains outputs created by tools. |
-| Test_data           | Test data                                         |
-| LSDTT_workshop_Data | Test data                                         |
+2. Choose "External storages" on the left panel.
+3. Add a new external storage using the following settings:
 
-### Parameters file
+| Setting        | Value                  |
+| -------------- | ---------------------- |
+| Folder name    | Pelican                |
+| Add storage    | SFTP                   |
+| Authentication | Username and password  |
+| Host           | pelican.cism.ucl.ac.be |
+| Root           | /home/elic/*MY_LOGIN*  |
+| Username       | *MY_LOGIN* (CISM)      |
+| Password       | *MY_PASSWORD* (CISM)   |
 
-Parameters files are stored in inputs folders and named as follows: `MyParametersFile.param`. They always have the same structure. These files can be created or modified using Notepad. Save them as txt files but write the `.param` extension in the filename.
+4. Click on the "v". If the settings are correct, the icon on the left should be green. 
 
-```paramfile
-# These are parameters for the file i/o
-# IMPORTANT: You MUST make the write directory: the code will not work if it doesn't exist.
-read path: /LSDTopoTools/Topographic_projects/inputs
-write path: /LSDTopoTools/Topographic_projects/outputs
-read fname: vesdre-raw
-write fname: vesdre-raw
-channel heads fname: NULL
+![nextcloud-external-storage](imgs/nextcloud-external-storage.png)
 
-# Definition of the parameters to run a given script
-parameter_name: parameter_value
-...
-...
-```
-
-- `read path` and `write path` define paths for inputs and outputs folders located in the `Topographic_projects` folder.
-- `read fname` and `write fname` are usually the same, when inputs and outputs are stored in different folders. They define the prefix for inputs and outputs, i.e. the name of the input DEM, without the file extension.
-- `channel heads fname` defines river sources, if you want to run the tool on a selection of rivers. 
-
-### Run a tool
-
-Specific explanations are detailed for each tool in the associated section. However, here is the general rule to run a tool. The example is done for the *Basic Metrics* tool. 
-
-1. In the terminal, browse to the folder containing the executable file of the tool.
-
-```bash
-# Set working directory
-cd /home/elic/MY_LOGIN/LSDTopoTools/Git_projects/LSDTopoTools_AnalysisDriver/Analysis_driver/
-```
-
-2. Construct the command as follows: Name of the executable file (`.exe` or `.out`) **+** Path to the input directory (containing the parameter file) **+** Name of the parameter file (located in the input folder). **Attention:** The output directory should be created before running the tool.
-
-```bash
-# Run the basic topographic metrics tool
-./LSDTT_BasicMetrics.out /home/elic/MY_LOGIN/LSDTopoTools/Topographic_projects/campine-west/inputs/ campineBasicMetrics.param
-```
-
-3. Press "Enter" and wait... The larger the area and/or the finer the resolution, the longer it will last... However, some messages are printed in the terminal. Read them, especially if the tool crashes ! 
+5. Files on folders on the Pelican servers are now accessible in your folder structure in the home page of the Nextcloud web interface. 
