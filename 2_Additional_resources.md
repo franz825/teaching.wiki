@@ -1,37 +1,30 @@
 # Additional resources
 
-## Basic Linux commands 
-
-You will normally not need these Linux commands if you use MobaXterm, but here are some basic commands.
-
-| Command                | Use                               |
-| ---------------------- | --------------------------------- |
-| pwd                    | Print current (working directory) |
-| rm my_file             | Remove file (!no way back!)       |
-| mkdir my_directory     | Create directory                  |
-| rmdir -rf my_directory | Remove directory (!no way back!)  |
-| ls my_directory        | List files in a directory         |
-| cd my_path             | Define current directory          |
-| cd ../                 | Go to parent directory            |
-
-- A very short intro on the Linux terminal [here](https://www.digitalocean.com/community/tutorials/an-introduction-to-the-linux-terminal).
-- A longer intro on the Linux terminal [here](https://ryanstutorials.net/linuxtutorial/). 
-
-## MobaXterm tips and hints
-
-- When you download files from the server (**do not "Drag and drop"**):
-  1. Select them manually.
-  2. Right-click and select "Download".
-  3. Choose a directory.
-- To paste a copied text line, simply right-click in the terminal window, where you would write the text line.
-- To visualise or edit text files from the server: 
-  1. In the file browser of MobaXterm software, double-click on the file. It will be opened in Notepad.
-  2. View and/or edit it.
-  3. Save the file and select "Yes" when the following screen appears. It will upload the modified file directly on the server.
-
-![Save-files_image](imgs/Save-file.png)
-
 ## QGIS tips and hints
+
+### Good practices
+
+- Always save the outputs of toolboxes on the disk of your machine. Do **not** use temporary files. 
+- Always work with layers which have **the same projection**. QGIS efficiently deals with the EPSG codes, i.e. 4-5 digit numbers that represent coordinate reference system definitions. Also make sure that the data frame has the same projection than layers. EPSG codes are listed on the [epsg.io](https://epsg.io/) or [spatialreference.org](https://spatialreference.org/ref/epsg/) websites. For instance, the WGS84 is EPSG:4326, the Lambert 72 is EPSG:31370, and the UTM 31N is EPSG:32631. As in ArGIS, the data frame peojection is defined by the projection of the first layer imported in the project. 
+  - To reproject a shapefile: "Menu Vector > Data Management Tools > Reproject Layer".
+  - To reproject a raster: "Menu Raster > Projections > Warp (Reproject)".
+  - To define the data frame coordinate reference system: "Menu Project > Properties" > Tab "CRS".
+- Avoid spaces and special characters in filenames.
+- Use `.shp` for vector data and `.tif` for raster data. For raster data, it might also be `.sgrd` or `.sdat`, depending on the toolboxes that you run. 
+
+### Layer not rendering properly
+
+Single-band raster datasets are usually rendered using a color ramp from black to white. In practice, it means that the range of values contained in the datasets is stretched over the black to white gradient. If the distribution of these values is not relatively constant over the entire range, e.g. the majority of values is less than 1000 while only a few pixels have very large values (e.g. > 10^6), the GIS will render a completely black layer. This might be caused by a mis-interpretation of no data values in digital elevation models. It is also typical for flow accumulation data (few large values in rivers while majority of hillslopes have low values).
+
+To properly render such raster datasets, the idea is to ask QGIS to render values only on the currently visible range of pixel values. To do so: 
+
+1. Open the properties of the layer.
+2. Open the "Symbology" tab.
+3. In the "Min/Max Value Settings" section, define "Statistics Extent" as "Updated canvas" in the dropdown menu. 
+
+![raster-rendering](imgs/qgis-stretch-values.png)
+
+
 
 ### Install plugins in QGIS
 
@@ -92,12 +85,43 @@ You can extract raster values at the location of points, defined by a shapefile.
 
 ### Add base layers
 
-You can add base layers, e.g. OpenStreetMap, using the plugin "OpenLayers Plugin", in QGIS 2.18 (as in the UCL computer rooms).
+You can add base layers, e.g. OpenStreetMap, using the plugin "QuickMapServices" plugin in QGIS.
 
 1. Install the plugin via the Plugin Menu.
-2. Activate base layers via the menu "Internet > OpenLayers Plugin".
+2. Activate base layers via the menu "Web > QuickMapServices".
 
-If you use QGIS 3.4, the plugin to be intalled is "QuickMapServices", available in the menu "Web".
+## OASIS shared drive
+
+Instructions to connect to the OASIS shared drive from outside the UCL network are available [here](https://intranet.uclouvain.be/fr/myucl/services-informatiques/service-fichier-groupe.html). The adresse of the drive is: `\\oasis.uclouvain.be\dfs\groups\d\did-SST-Commun\LGEO2240`
+
+## Basic Linux commands 
+
+| Command                  | Use                                  |
+| ------------------------ | ------------------------------------ |
+| pwd                      | Print current (working directory)    |
+| rm *my_file*             | Remove file (**!no way back!**)      |
+| mkdir *my_directory*     | Create directory                     |
+| rmdir -rf *my_directory* | Remove directory (**!no way back!**) |
+| ls *my_directory*        | List files in a directory            |
+| cd *my_path*             | Define current directory             |
+| cd ../                   | Go to parent directory               |
+
+- A very short intro on the Linux terminal [here](https://www.digitalocean.com/community/tutorials/an-introduction-to-the-linux-terminal).
+- A longer intro on the Linux terminal [here](https://ryanstutorials.net/linuxtutorial/). 
+
+## MobaXterm tips and hints
+
+- When you download files from the server (**do not "Drag and drop"**):
+  1. Select them manually.
+  2. Right-click and select "Download".
+  3. Choose a directory.
+- To paste a copied text line, simply right-click in the terminal window, where you would write the text line.
+- To visualise or edit text files from the server: 
+  1. In the file browser of MobaXterm software, double-click on the file. It will be opened in Notepad.
+  2. View and/or edit it.
+  3. Save the file and select "Yes" when the following screen appears. It will upload the modified file directly on the server.
+
+![Save-files_image](imgs/Save-file.png)
 
 ## LSDTopoTools tips
 

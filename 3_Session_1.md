@@ -11,14 +11,14 @@
 
 ### Using QGIS
 
-- If you create new DEM files to be processed by the LSDTopoTools software, always save them in the .bil format.
+- If you create new DEM files to be processed by the LSDTopoTools software, always save them in the `.bil` format.
 - QGIS works with [EPSG identifiers](https://epsg.io/) to define projections. And everybody should use them as a reference... ;-) 
   - The UTM 32N coordinate system is EPSG:32631.
   - The WGS 1984 coordinate system is EPSG:4326.
 
 ### Using the Linux terminal
 
-- The prefix of the directory structure is the following: `/home/elic/My_LOGIN`
+- The prefix of the directory structure is the following: `/home/elic/MY_LOGIN`
 - Always load the Python module when starting a new session: 
 
 ```bash
@@ -33,7 +33,7 @@ module load Python/2.7.14-foss-2017b
 
 All the data are stored on the OASIS shared drive from the university. In the computer rooms of the faculty, the path is; `Y:/SC/LGEO2240`.
 
-Instructions to connect to the shared drive from outside the UCL network are available [here](https://intranet.uclouvain.be/fr/myucl/services-informatiques/service-fichier-groupe.html).
+Instructions to connect to the OASIS shared drive from outside the UCL network are available [here](https://intranet.uclouvain.be/fr/myucl/services-informatiques/service-fichier-groupe.html). The adresse of the drive is: `\\oasis.uclouvain.be\dfs\groups\d\did-SST-Commun\LGEO2240`
 
 ## DEM handling
 
