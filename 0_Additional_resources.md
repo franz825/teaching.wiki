@@ -24,7 +24,9 @@ To properly render such raster datasets, the idea is to ask QGIS to render value
 
 ![raster-rendering](imgs/qgis-stretch-values.png)
 
+### Processing toolboxes 
 
+If the "Processing Toolbox" panel has disappeared, simply go to the "Menu Processing > Toolbox". 
 
 ### Install plugins in QGIS
 
@@ -32,6 +34,13 @@ To properly render such raster datasets, the idea is to ask QGIS to render value
 2. Browse the plugins and install the ones needed, e.g. "Profile tools" or "Base layers".
    ![Plugins_image](imgs/Plugins.png)
 3. Plugins are now accessible either in the menu "Plugins" or in the other menus, e.g. "Processing".
+
+### Add base layers
+
+You can add base layers, e.g. OpenStreetMap, using the plugin "QuickMapServices" plugin in QGIS.
+
+1. Install the plugin via the Plugin Menu.
+2. Activate base layers via the menu "Web > QuickMapServices".
 
 ### Crop DEM
 
@@ -83,13 +92,6 @@ You can extract raster values at the location of points, defined by a shapefile.
 
 ![ExtractValuesToPoints](imgs/ExtractValuesPoints.png)
 
-### Add base layers
-
-You can add base layers, e.g. OpenStreetMap, using the plugin "QuickMapServices" plugin in QGIS.
-
-1. Install the plugin via the Plugin Menu.
-2. Activate base layers via the menu "Web > QuickMapServices".
-
 ## OASIS shared drive
 
 Instructions to connect to the OASIS shared drive from outside the UCL network are available [here](https://intranet.uclouvain.be/fr/myucl/services-informatiques/service-fichier-groupe.html). The adresse of the drive is: `\\oasis.uclouvain.be\dfs\groups\d\did-SST-Commun\LGEO2240`
@@ -135,3 +137,9 @@ gdal_translate -of ENVI dem-input.tif dem-output.bil
 ```
 
 More info [here](https://lsdtopotools.github.io/LSDTT_documentation/LSDTT_introduction_to_geospatial_data.html). 
+
+## OASIS server (not in 2020-2021)
+
+All the data are stored on the OASIS shared drive from the university. In the computer rooms of the faculty, the path is; `Y:/SC/LGEO2240`.
+
+Instructions to connect to the OASIS shared drive from outside the UCL network are available [here](https://intranet.uclouvain.be/fr/myucl/services-informatiques/service-fichier-groupe.html). The adresse of the drive is: `\\oasis.uclouvain.be\dfs\groups\d\did-SST-Commun\LGEO2240`
