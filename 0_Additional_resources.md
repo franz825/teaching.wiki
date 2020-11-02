@@ -42,6 +42,35 @@ You can add base layers, e.g. OpenStreetMap, using the plugin "QuickMapServices"
 1. Install the plugin via the Plugin Menu.
 2. Activate base layers via the menu "Web > QuickMapServices".
 
+### Add WMS layer
+
+GIS resources may be stored on GIS servers. This is often the case in companies, public administrations,... where several people need to access up-to-date versions of spatial datasets. Such datasets can potentially be accessed using the Web Map Service (WMS) protocol by external users, directly in their local GIS software. To do that, you need the url of the WMS and, if applicable, the credentials.  
+
+WMS adresses are usually stored in metadata of spatial datasets. For instance, wms of WalonMap data are accessible in the "Fiche descriptive > Accès" of each data. 
+
+![wms-walonmap](imgs/wms-walonmap.png)
+
+Two lists of WMS in Belgium: 
+
+- The "institutional" repository: https://www.geo.be/
+- A "unofficial" list: https://wms.michelstuyts.be/
+
+In practice, in QGIS, for the IGN cartoweb layer: 
+
+1. Menu "Layer" > "Add Layer" > "Add WMS/WMTS Layer"
+2. Click "New" and enter these parameters.
+
+| Setting | Value                              |
+| ------- | ---------------------------------- |
+| Name    | IGN                                |
+| URL     | http://wms.ngi.be/cartoweb/service |
+
+3. Click "OK".
+4. Select the layer and click "Connect". A list of all available layers is provided in the table. 
+5. Choose which layer you want to add in your project and click "Add".
+
+![wms-ign](imgs/wms-ign.png)
+
 ### Crop DEM
 
 1. Open the DEM in QGIS.
@@ -52,15 +81,25 @@ You can add base layers, e.g. OpenStreetMap, using the plugin "QuickMapServices"
 ### Use Profile tool
 
 1. In the table of contents of QGIS, select the DEM layer.
+
 2. Open "Profile tool " via the menu "Plugins".
+
 3. Click on the button "Add Layer", to define the DEM from which you will extract elevation.
+
 4. In the "Options" panel, define "Selection" as "Temporary polyline".
+
 5. Interactively draw a line on the DEM to define the extent of the topographic profile. You can also use polyline shapefiles. 
-   ![Profile-tool_image](imgs/Profile-tool.png)
+
+  ![Profile-tool_image](imgs/Profile-tool.png)
+
 6. Once the profile is ok, open the "Table" tab. 
+
 7. Click on "Copy to clipboard (with coordinates)".
+
 8. Open Excel and paste the profile. 
+
 9. Headers of columns are: "Distance" / "Longitude" / "Latitude" / "Elevation".
+
 10. You can now plot the profile directly within Excel, and eventually save the table.
 
 ### Add text-delimited layers

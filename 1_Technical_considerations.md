@@ -21,6 +21,23 @@ SSH clients are softwares which enable the user to connect to the server using t
 - On Windows: [MobaXterm](https://mobaxterm.mobatek.net/). 
 - On Mac and Linux: [Termius](https://termius.com/) (also run on Windows but the free version has limited possibilities for file transfer).
 
+## CISM account
+
+In order to connect to the server, a CISM account is required. To create one, you first need to be connected to the UCLouvain network, i.e. via the wireless network, a computer in a didactic room or via [UDS](https://uds.siws.ucl.ac.be/login/) (in this case, use Firefox and not Chrome).  
+
+1. Visit the following web adress: https://www.cism.ucl.ac.be/cilog
+2. Submit your **@student.uclouvain.be** email adress via the form.
+3. Follow the link that you will nearly instantly receive by email. 
+4. Fill in the form with the following details: 
+
+| Setting          | Value                                         |
+| ---------------- | --------------------------------------------- |
+| Supervisor email | *your teaching assistant @uclouvain.be email* |
+| Intended usage   | Interactive computing only                    |
+| Institution      | ELI > ELIC                                    |
+
+5. Submit the form for validation by an administrator.
+
 ## SSH clients
 
 ### On Windows
