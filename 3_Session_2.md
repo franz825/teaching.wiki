@@ -154,12 +154,16 @@ source ./bashrc
 
 After installing the software and getting the example data, you should end up with the following directory structure:
 
+```
 --| lsdtt
 ------| LSDTopoTools2
 ----------| subdirectories with source code and programs
 ------| data
 ----------| subdirectories with different projects
 ------| Other LSDTopoTools directories (e.g., LSDMappingTools, LSDTT_documentation)
+```
+
+
 
 ## Basic example using LSDTT
 
