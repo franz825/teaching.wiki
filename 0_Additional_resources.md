@@ -60,10 +60,10 @@ In practice, in QGIS, for the IGN cartoweb layer:
 1. Menu "Layer" > "Add Layer" > "Add WMS/WMTS Layer"
 2. Click "New" and enter these parameters.
 
-| Setting | Value                              |
-| ------- | ---------------------------------- |
-| Name    | IGN                                |
-| URL     | http://wms.ngi.be/cartoweb/service |
+| Setting | Value                                                    |
+| ------- | -------------------------------------------------------- |
+| Name    | IGN                                                      |
+| URL     | http://wms.ngi.be/inspire/topomaps/service?version=1.3.0 |
 
 3. Click "OK".
 4. Select the layer and click "Connect". A list of all available layers is provided in the table. 

@@ -146,7 +146,7 @@ The MobaXterm window has two panels. The left (white) panel has several tabs in 
 | Jump host        | gateway             |
 | Agent forwarding | Activate the slider |
 
-![terminus-jump-host](imgs/terminu-jump-host.png)
+![terminus-jump-host](imgs/terminus-jump-host.png)
 
 7. Click "Save".
 
