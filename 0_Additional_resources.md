@@ -131,6 +131,10 @@ You can extract raster values at the location of points, defined by a shapefile.
 
 ![ExtractValuesToPoints](imgs/ExtractValuesPoints.png)
 
+If the "Add raster values to points" does not work properly, an built-in QGIS alternative is the "Sample Raster Values". 
+
+![qgis-sample-values](imgs/qgis-sample-values.png)
+
 ## OASIS shared drive
 
 Instructions to connect to the OASIS shared drive from outside the UCL network are available [here](https://intranet.uclouvain.be/fr/myucl/services-informatiques/service-fichier-groupe.html). The adresse of the drive is: `\\oasis.uclouvain.be\dfs\groups\d\did-SST-Commun\LGEO2240`
