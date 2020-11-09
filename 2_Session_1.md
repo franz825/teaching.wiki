@@ -13,6 +13,8 @@
    - Highlight (map features in a shapefile) high slopes, discontinuities in the landscape, valley widening, river network
      pattern
    - Link your qualitative observations with the geological setting and literature
+-----
+
 ## Data 
 
 DEM data to use locally, i.e. in QGIS: https://nextcloud.cism.ucl.ac.be/s/k3mMPEPWqTEdtPM

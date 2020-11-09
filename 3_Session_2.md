@@ -7,6 +7,8 @@
 3. Learn the logic of LSDTopoTools | Run an basic analysis on example data.
 4. Compute the river network of your study area | Create a proper parameter file that suits your needs.
 
+-----
+
 ## Intro to the shell
 
 - A very short intro on the Linux terminal [here](https://www.digitalocean.com/community/tutorials/an-introduction-to-the-linux-terminal).
@@ -113,6 +115,8 @@ cd
 rm -rf newdir
 ```
 
+-----
+
 ## The LSDTopoTools software
 
 The LSDTopoTools software was developed by members of the Land Surface Dynamics (LSD) research group at the University of Edinburgh ([home page](https://lsdtopotools.github.io/)).
@@ -174,7 +178,7 @@ vim build.sh
 ```
 
 7. Hit `i` on your keyboard to insert text.
-8. Move within the file content using arrows of your keyboard (yes, that's old school ;-)) to place the cursor at the beginning of the file.
+8. Move within the file content using arrows of your keyboard to place the cursor at the beginning of the file.
 9. Add the following line at the **beginning** (first line) of file.  In vim editor, use `Ctrl-Shift-V` to paste some text (to copy, use `Ctrl-Shift-C`.
 
 ```bash
@@ -395,6 +399,8 @@ cd dem-analysis
 
 2. All the guidelines are based on this specific directory structure. 
 
+-----
+
 ## Get the DEM of your study area
 
 The DEM of your study are is stored as an archive file `.zip` in the `/storepelican/fclapuyt/LGEO2240-DEM/` directory.
@@ -434,7 +440,7 @@ cd lsdtt/data/dem-analysis
 vim basic-analysis.driver
 ```
 
-2. Adapt the parameters to your needs. The content might be something like the following (adapt the name of the input name and output prefix).
+2. Adapt the parameters to your needs. The content might be something like the following (adapt the name of the input name and output prefix, minimum and maximum basin sizes).
 
 ```bash
 # Parameters for extracting simple surface metrics
@@ -462,6 +468,11 @@ only_take_largest_basin: false
 
 # Print the basin raster
 print_basin_raster: true
+
+# Basic channel network
+threshold_contributing_pixels: 1000
+print_junctions_to_csv: true
+print_channels_to_csv: true
 ```
 
 3. Run the `lsdtt-basic-metric` module on the created parameter file:
@@ -518,7 +529,7 @@ In the MobaXterm interface, you can simply download and upload files using the f
 
 ![mobaxterm-sftp](imgs/mobaxterm-sftp.png)
 
-### On Mac / Linux 
+### On Mac / Linux  / Windows
 
 There is no GUI for file transfer in Terminus. Instead, you have two possibilities: 
 
@@ -531,7 +542,41 @@ scp -r -oProxyCommand="ssh -W %h:%p MY_LOGIN@gwcism.cism.ucl.ac.be" MY_LOGIN@pel
 
 ![terminus-local-terminal](imgs/terminus-local-terminal.png) 
 
-----
+-----
+
+## What's next ?
+
+Now, you are able to perform a basic topographic analysis on a very large amount of pixels in a very limited amount of time... Three modules of LSDTopoTools are useful for the analyses to achieve in the frame of the research project:
+
+- The basic analysis ([resources](https://lsdtopotools.github.io/LSDTT_documentation/LSDTT_basic_usage.html)): `lsdtt-basic-metrics`
+- The channel extraction ([resources](https://lsdtopotools.github.io/LSDTT_documentation/LSDTT_channel_extraction.html)): `lsdtt-channel-extraction`.
+- The Chi analysis ([resources](https://lsdtopotools.github.io/LSDTT_documentation/LSDTT_chi_analysis.html)): `lsdtt-chi-mapping`.
+
+The manual for each module contains a lot of information... Focus *mainly* on "Appendix A" of each manual, which contains the parameters  that are available, their explanation, and their potential to fulfill your  your needs. Each module works with a parameters file that has the same structure than the one you used for the first analysis of your study area. You *only* need to add or remove parameters in the fill and run it with the proper command.
+
+### For next week
+
+1. Explore further the possibilities of LSDTopoTools.
+2. Write down a work plan / workflow (diagram with annotations, drawing, short text,...) of analyses required to fulfill the project. 
+   - Which analyses ? For which purpose ? In which sequence ?
+   - Which analysis on which software (LSDTopoTools / QGIS / Excel / R) ?
+   - Note the spatial extent of the analysis: points along the river, points along a transect, catchment, ...
+   - Note the use of each analysis/result, in the frame of your research question.
+   - Note how you plan to combine/compare metrics to get additional knowledge. 
+
+3. Submit the workflow on Moodle **before Monday 16th of November at 08:30 am**. 
+
+### Important note !
+
+Each time you connect to the server, you will need to load LSDTopoTools before running the first command. Simply type:	
+
+```bash	
+load_LSDTopoTools
+```
+
+-----
+
+-----
 
 ## Other notes (legacy - not useful for the sessions)
 

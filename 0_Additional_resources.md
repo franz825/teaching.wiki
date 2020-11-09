@@ -135,24 +135,13 @@ If the "Add raster values to points" does not work properly, an built-in QGIS al
 
 ![qgis-sample-values](imgs/qgis-sample-values.png)
 
+-----
+
 ## OASIS shared drive
 
 Instructions to connect to the OASIS shared drive from outside the UCL network are available [here](https://intranet.uclouvain.be/fr/myucl/services-informatiques/service-fichier-groupe.html). The adresse of the drive is: `\\oasis.uclouvain.be\dfs\groups\d\did-SST-Commun\LGEO2240`
 
-## Basic Linux commands 
-
-| Command                  | Use                                  |
-| ------------------------ | ------------------------------------ |
-| pwd                      | Print current (working directory)    |
-| rm *my_file*             | Remove file (**!no way back!**)      |
-| mkdir *my_directory*     | Create directory                     |
-| rmdir -rf *my_directory* | Remove directory (**!no way back!**) |
-| ls *my_directory*        | List files in a directory            |
-| cd *my_path*             | Define current directory             |
-| cd ../                   | Go to parent directory               |
-
-- A very short intro on the Linux terminal [here](https://www.digitalocean.com/community/tutorials/an-introduction-to-the-linux-terminal).
-- A longer intro on the Linux terminal [here](https://ryanstutorials.net/linuxtutorial/). 
+-----
 
 ## MobaXterm tips and hints
 

@@ -21,6 +21,8 @@ SSH clients are softwares which enable the user to connect to the server using t
 - On Windows: [MobaXterm](https://mobaxterm.mobatek.net/). 
 - On Mac and Linux: [Termius](https://termius.com/) (also run on Windows but the free version has limited possibilities for file transfer).
 
+-----
+
 ## CISM account
 
 In order to connect to the server, a CISM account is required. To create one, you first need to be connected to the UCLouvain network, i.e. via the wireless network, a computer in a didactic room or via [UDS](https://uds.siws.ucl.ac.be/login/) (in this case, use Firefox and not Chrome).  
@@ -37,6 +39,8 @@ In order to connect to the server, a CISM account is required. To create one, yo
 | Institution      | ELI > ELIC                                    |
 
 5. Submit the form for validation by an administrator.
+
+-----
 
 ## SSH clients
 
@@ -55,6 +59,8 @@ If you are kind of a geek person, you will directly see that this software offer
 ### On Mac / Linux
 
 To install Terminus on Mac or Linux, visit the download [page](https://github.com/Eugeny/terminus/releases/tag/v1.0.120) and download the file which suits your distribution. Install it as any other program under your OS
+
+-----
 
 ## Connection to the Pelican server
 
@@ -157,6 +163,8 @@ Now, the SSH connection (via the gateway) is set up and you can connect to the P
 3. Enter your CISM password two times, i.e. once for the gateway and once for the server itself.
 
 ![terminus-connection](imgs/terminus-open-connection.png)
+
+-----
 
 ## Nextcloud
 
