@@ -67,52 +67,52 @@ pwd
 # List files in current directory
 ls 
 # create new directory
-mkdir newdir
-# create file in newdir directory
-vim newdir/testfile.txt
+mkdir dem-analysis
+# create file in dem-analysis directory
+vim dem-analysis/params.txt
 # type i to activate insert mode, write something, hit Esc to quit edit mode, type ":wq" to write and quit the file
-# List files in newdir directory
-ls newdir
-# Enter newdir directory
-cd newdir
+# List files in dem-analysis directory
+ls dem-analysis
+# Enter dem-analysis directory
+cd dem-analysis
 # List files in current direct
 ls 
 # List files in parent directory
 ls ../
 # Create new directory in current directory
-mkdir nested-dir
+mkdir outputs
 # list files in current directory
 ls
-# Copy testfile.txt into nested-dir directory with a new name
-cp testfile.txt nested-dir/test-v2.txt
+# Copy params.txt into outputs directory with a new name
+cp params.txt outputs/params-v2.txt
 # Return to HOME directory
 cd
-# Enter nested-dir directory
-cd newdir/nested-dir
-# Modify test-v2.txt file. Use "Ctrl-Shift-C" to copy and "Ctrl-Shift-V" to paste text.
-vim test-v2.txt
+# Enter outputs directory
+cd dem-analysis/outputs
+# Modify params-v2.txt file. Use "Ctrl-Shift-C" to copy and "Ctrl-Shift-V" to paste text.
+vim params-v2.txt
 # Print working directory
 pwd
-# Return to newdir directory. The ~ is a way to create a path from the HOME directory. Useful when your are "lost" in the file structure.
-cd ~/newdir
-# Copy nested-dir as a new directory. The "-r" parameter is for "recursive", i.e. it will copy all subdirectories too.
-cp -r nested-dir nested-dir-v2
+# Return to dem-analysis directory. The ~ is a way to create a path from the HOME directory. Useful when your are "lost" in the file structure.
+cd ~/dem-analysis
+# Copy outputs as a new directory. The "-r" parameter is for "recursive", i.e. it will copy all subdirectories too.
+cp -r outputs outputs-v2
 # List files in current directory
 ls 
-# Delete nested-dir/testfile.txt
-rm nested-dir/test-v2.txt
-# Delete testfile.txt in current directory. The "-f" parameter is for "force".  
-rm -f testfile.txt
-# Delete nested-dir-v2. 
-rm nested-dir-v2
+# Delete outputs/params.txt
+rm outputs/params-v2.txt
+# Delete params.txt in current directory. The "-f" parameter is for "force".  
+rm -f params.txt
+# Delete outputs-v2. 
+rm outputs-v2
 # To delete non-empty directories, do not forget the "-rf" parameters
-rm -rf nested-dir-v2
+rm -rf outputs-v2
 # List files in current directory
 ls
 # Return to HOME directory
 cd
-# Delete newdir directory 
-rm -rf newdir
+# Delete dem-analysis directory 
+rm -rf dem-analysis
 ```
 
 -----
