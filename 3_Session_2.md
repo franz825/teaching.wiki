@@ -218,7 +218,7 @@ vim .bashrc
 ```
 
 2. Hit `i` on your keyboard to insert text.
-3. Move within the file content using arrows of your keyboard (yes, that's old school ;-)) to place the cursor at the end of the file.
+3. Move within the file content using arrows of your keyboard to place the cursor at the end of the file. **Note**: The file might be empty. It is a configuration file to set up your environment at the beginning of each session. Its content depends on the server raw setup. 
 4. Add the following lines at the end of file. Use `Ctrl-Shift-V` to paste some text (to copy, use `Ctrl-Shift-C`).
 
 ```bash
@@ -273,7 +273,7 @@ rm master.zip
 
 ### Directory structure 
 
-After installing the software and getting the example data, you should end up with the following directory structure:
+After installing the software and getting the example data, you should end up with the following directory structure (this is not the output of a specific command):
 
 ```
 --| lsdtt
@@ -309,6 +309,8 @@ lsdtt-basic-metrics WA_BasicMetrics02.driver
 4. Press "Enter" and wait... The larger the area and/or the finer the resolution, the longer it will last... However, some messages are printed in the terminal. Read them, especially if the tool crashes !
 
 ## How does LSDTT work ?
+
+**Note**: This section provides additional information about how LSDTT works. There is no need to run the commands or modify parameters files.
 
 Starting from the basic example here above (all details [here](https://lsdtopotools.github.io/LSDTT_documentation/LSDTT_basic_usage.html)), the typical command of LSDTopoTools is composed of two parts:
 
@@ -552,19 +554,9 @@ Now, you are able to perform a basic topographic analysis on a very large amount
 - The channel extraction ([resources](https://lsdtopotools.github.io/LSDTT_documentation/LSDTT_channel_extraction.html)): `lsdtt-channel-extraction`.
 - The Chi analysis ([resources](https://lsdtopotools.github.io/LSDTT_documentation/LSDTT_chi_analysis.html)): `lsdtt-chi-mapping`.
 
-The manual for each module contains a lot of information... Focus *mainly* on "Appendix A" of each manual, which contains the parameters  that are available, their explanation, and their potential to fulfill your  your needs. Each module works with a parameters file that has the same structure than the one you used for the first analysis of your study area. You *only* need to add or remove parameters in the fill and run it with the proper command.
+The manual for each module contains a lot of information... Focus *mainly* on "Appendix A" of each manual, which contains the parameters that are available, their explanation, and their potential to fulfill your needs. Each module works with a parameters file that has the same structure than the one you used for the first analysis of your study area. You *only* need to add or remove parameters in the fill and run it with the proper command.
 
-### For next week
-
-1. Explore further the possibilities of LSDTopoTools.
-2. Write down a work plan / workflow (diagram with annotations, drawing, short text,...) of analyses required to fulfill the project. 
-   - Which analyses ? For which purpose ? In which sequence ?
-   - Which analysis on which software (LSDTopoTools / QGIS / Excel / R) ?
-   - Note the spatial extent of the analysis: points along the river, points along a transect, catchment, ...
-   - Note the use of each analysis/result, in the frame of your research question.
-   - Note how you plan to combine/compare metrics to get additional knowledge. 
-
-3. Submit the workflow on Moodle **before Monday 16th of November at 08:30 am**. 
+You are now able to explore further the possibilities of LSDTopoToolsn, applied on your study area...
 
 ### Important note !
 
