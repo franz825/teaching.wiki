@@ -442,7 +442,7 @@ cd lsdtt/data/dem-analysis
 vim basic-analysis.driver
 ```
 
-2. Adapt the parameters to your needs. The content might be something like the following (adapt the name of the input name and output prefix, minimum and maximum basin sizes).
+2. Paste the following content that might be something pausible for your study area. Adapt the parameters to your needs, e.g. the name of the input name and output prefix, minimum and maximum basin sizes, river threshold for contributing pixels. 
 
 ```bash
 # Parameters for extracting simple surface metrics
